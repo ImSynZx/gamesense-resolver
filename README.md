@@ -1,93 +1,83 @@
-# gamesense-resolver
+<div align="center">
 
+# 🌙 NightSense - Advanced Resolver System
 
+[![Gamesense](https://img.shields.io/badge/Platform-Gamesense-purple.svg?style=flat-square)](https://gamesense.pub)
+[![Status](https://img.shields.io/badge/Status-Undetected-brightgreen.svg?style=flat-square)](#)
+[![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2.svg?style=flat-square&logo=discord)](https://discord.gg/kg6udfrA3p)
 
-## Getting started
+*Next-Gen Resolver System for Gamesense (Skeet) - Real-Time Desync Decoding & Hitbox Optimization*
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+[💬 Join Discord](https://discord.gg/kg6udfrA3p) • [📥 Setup Guide](#-setup--usage)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+</div>
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## 🗺️ Resolver Engine Pipeline (Roadmap)
 
+The 5-stage anti-aim resolution pipeline of **NightSense Resolver**, tracing data from direct memory reads to final target execution:
+
+```mermaid
+flowchart LR
+    A["1. Data Ingestion\n(AnimState / Layers / Netprops)"] --> B["2. Movement Analysis\n(Speed / Air / Duck / Swing)"]
+    B --> C["3. Desync & Jitter Resolver\n(12-Tick History / EyeYaw Delta)"]
+    C --> D["4. Lag Compensation\n(Ping / Choke / Latency Extrapolation)"]
+    D --> E["5. Execution & Hitbox Lock\n(Target Angle / Confidence Adaptation)"]
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/ntduckien1/gamesense-resolver.git
-git branch -M main
-git push -uf origin main
-```
 
-## Integrate with your tools
+---
 
-* [Set up project integrations](https://gitlab.com/ntduckien1/gamesense-resolver/-/settings/integrations)
+## 🎯 Mechanics & Real-World Effectiveness
 
-## Collaborate with your team
+### 1. Data Ingestion
+- **Mechanism**: Directly reads CStruct pointers (`anim_state` and `anim_layer`) from memory using LuaJIT FFI to query real-time values (`m_flEyeYaw`, `m_flGoalFeetYaw`, `m_flFeetYawRate`, `m_flLeanAmount`)
+- **Effectiveness**: Eliminates standard Netprop update latency, capturing the exact target posture instantly
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### 2. Movement Analysis
+- **Mechanism**: Classifies target movement states based on 2D velocity and lean factors (Standing, Slowwalk, Airborne, Swing/Peek)
+- **Effectiveness**: Prevents resolver desync miscalculations during rapid posture transitions (e.g., standing to moving or jumping mid-combat)
 
-## Test and Deploy
+### 3. Desync & Anti-Aim Jitter Resolution
+- **Mechanism**: Analyzes a 12-tick rolling history of `eyeYaw` delta changes. Detects randomized sign changes (Jitter AA) and sudden angular flicks
+- **Effectiveness**: Fully counters complex fake desync angles by calculating exact rotations rather than relying on random brute-forcing
 
-Use the built-in continuous integration in GitLab.
+### 4. Lag Compensation
+- **Mechanism**: Computes total network round-trip delay (Client Ping + Opponent Ping + Choked Ticks + Latency Jitter Variance) to derive dynamic `Adaptive Prediction Ticks`
+- **Effectiveness**: Resolves target positions accurately under heavy fake lag or lag compensation breaks (LC Break)
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+### 5. Execution & Hitbox Lock
+- **Mechanism**: Calculates optimal target angles while dynamically adjusting target priority based on `Prediction Confidence`
+- **Effectiveness**: Maximizes hitrate in head-on HVH engagements while maintaining flawless 100% FPS smoothness
 
-***
+---
 
-# Editing this README
+## 🔄 Automatic Update System (Auto-Stream)
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- NightSense streams module code dynamically from the server upon execution
+- Whenever new features or patches are released, **simply click Load again in-game**
+- **No need to re-download the loader file** when updates occur
 
-## Suggestions for a good README
+---
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## 📥 Setup & Usage
 
-## Name
-Choose a self-explaining name for your project.
+1. **Download Loader**:
+   - Join the official **NightSense Discord** to obtain the official loader:  
+     👉 **[Click here to join NightSense Discord](https://discord.gg/kg6udfrA3p)**
+   - Download **`$ [ Nightsense ] Loader.lua`**
+   - *(Developers can write a custom loader script connecting to their own endpoint if desired)*
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+2. **Install & Run**:
+   - Copy **`$ [ Nightsense ] Loader.lua`** into your Gamesense Lua folder
+   - Open the game -> Gamesense Menu -> Navigate to the **LUA** tab
+   - Select **`$ [ Nightsense ] Loader.lua`** and click **Load**
+   - The NightSense interface will automatically initialize within the LUA tab
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+---
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+<div align="center">
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+*NightSense Project © 2026. Join our [Discord Community](https://discord.gg/kg6udfrA3p) for support*
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+</div>
