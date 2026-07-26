@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌙 NightSense - Advanced Resolver System
+# 🌙 NightSense
 
 [![Gamesense](https://img.shields.io/badge/Platform-Gamesense-purple.svg?style=flat-square)](https://gamesense.pub)
 [![Status](https://img.shields.io/badge/Status-Undetected-brightgreen.svg?style=flat-square)](#)
